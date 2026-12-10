@@ -3,123 +3,23 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TouchOne Academy</title>
+<title>TouchOne Training</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Baloo+Bhaijaan+2:wght@500;600;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Work+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-<!-- ============ LOGIN ============ -->
-<section id="scrLogin" class="login">
-  <div class="login-art">
-    <div class="login-title">
-      <h1 data-i="appTitle">TouchOne Academy</h1>
-      <p data-i="tagline">Learn the till by serving real-looking customers.</p>
-    </div>
-    <svg viewBox="0 0 800 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true" id="loginArt"></svg>
-  </div>
-  <div class="login-panel">
-    <div class="top">
-      <div class="brandmark"><i id="logoA"></i><span>TouchOne</span></div>
-      <div class="langs" id="langsLogin"></div>
-    </div>
-    <div class="tabs" role="tablist">
-      <button role="tab" id="tabLogin" aria-selected="true" data-i="login">Log in</button>
-      <button role="tab" id="tabNew" aria-selected="false" data-i="newTrainee">New trainee</button>
-    </div>
-    <form id="formLogin" autocomplete="off">
-      <h2 style="font-size:26px;font-weight:800;margin-bottom:12px" data-i="whoTraining">Who's training today?</h2>
-      <div class="trainee-grid" id="traineeGrid"></div>
-      <div class="field">
-        <label for="loginPin" data-i="pin">4-digit PIN</label>
-        <input id="loginPin" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]*">
-      </div>
-      <p class="err" id="loginErr" role="alert"></p>
-      <button class="btn primary" type="submit" style="width:100%" data-i="startTraining">Start training</button>
-    </form>
-    <form id="formNew" class="hidden" autocomplete="off">
-      <h2 style="font-size:26px;font-weight:800;margin-bottom:12px" data-i="createTitle">Create your trainee profile</h2>
-      <div class="field">
-        <label for="newName" data-i="yourName">Your name</label>
-        <input id="newName" type="text" maxlength="30">
-      </div>
-      <div class="field">
-        <label for="newPin" data-i="choosePin">Choose a 4-digit PIN</label>
-        <input id="newPin" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]*">
-      </div>
-      <p class="err" id="newErr" role="alert"></p>
-      <button class="btn primary" type="submit" style="width:100%" data-i="createBtn">Create and start</button>
-    </form>
-    <p class="storage-note" id="storageNote"></p>
-  </div>
-</section>
-
-<!-- ============ HUB ============ -->
-<section id="scrHub" class="hidden">
-  <div class="hub">
-    <div class="hub-top">
-      <div class="brandmark"><i id="logoB"></i><span data-i="appTitle">TouchOne Academy</span></div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-        <div class="langs" id="langsHub"></div>
-        <button class="btn small ghost" id="btnLogout" data-i="logout">Log out</button>
-      </div>
-    </div>
-    <div class="hub-hero">
-      <div class="hero-card">
-        <div class="rank" id="heroRank"></div>
-        <h2 id="heroHello"></h2>
-        <div><div class="rankbar"><i id="rankFill"></i></div><div id="rankNext" style="font-weight:600;margin-top:6px;opacity:.9"></div></div>
-        <div class="cta">
-          <button class="btn sun" id="btnNext"></button>
-          <button class="btn ghost" style="color:#fff;border-color:rgba(255,255,255,.45)" id="btnHubTour" data-i="tutorial">Tutorial</button>
-        </div>
-        <svg class="deco" viewBox="0 0 200 200" aria-hidden="true" id="heroCup"></svg>
-      </div>
-      <div class="stats" id="stats"></div>
-    </div>
-    <div class="section-h"><h2 data-i="shiftsTitle">Your training shifts</h2></div>
-    <div class="levels" id="levels"></div>
-    <div class="hub-grid">
-      <div class="card"><h3 data-i="mistakesWhere">Where your mistakes happen</h3><div id="mistakeBars"></div></div>
-      <div class="card"><h3 data-i="leaderboard">Leaderboard</h3><div class="scroll"><table class="lb" id="leader"></table></div></div>
-      <div class="card" style="grid-column:1/-1"><h3 data-i="recent">Recent shifts</h3><ul class="hist" id="history"></ul></div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ GAME ============ -->
-<section id="scrGame" class="game hidden">
-  <div class="hud">
-    <div class="lvl"><span id="hudLevel"></span><small id="hudCust"></small></div>
-    <div class="pill" id="hudScore" title="Score"></div>
-    <div class="pill" id="hudMistakes"></div>
-    <div class="pill" id="hudPatience" style="gap:8px"><span id="patLabel" style="font-size:14px"></span><div class="patience"><i id="patFill"></i></div></div>
-    <button class="textbtn" id="btnHint"></button>
-    <button class="iconbtn" id="btnTips" aria-pressed="true"></button>
-    <button class="textbtn tourbtn" id="btnTour"></button>
-    <button class="iconbtn" id="btnSound" aria-pressed="true"></button>
-    <button class="iconbtn" id="btnExit"></button>
-  </div>
-  <div class="play-area">
-    <div class="scene" id="scene">
-      <svg class="bg" viewBox="0 0 400 430" preserveAspectRatio="xMidYMax slice" aria-hidden="true" id="sceneBg"></svg>
-      <div class="cust" id="cust"></div>
-      <svg class="fg" viewBox="0 0 400 430" preserveAspectRatio="xMidYMax slice" aria-hidden="true" id="sceneFg"></svg>
-      <div class="cup" id="cup"></div>
-      <div class="bubble hidden" id="bubble" aria-live="polite"></div>
-      <div class="served hidden" id="served"></div>
-    </div>
-    <div class="tablet" id="tablet">
-      <div class="screen" id="screen" dir="ltr" lang="en"></div>
-    </div>
-  </div>
-</section>
-
-<div id="modal" class="modal hidden"></div>
-<div id="tour" class="tour hidden"><div class="ring" id="tourRing"></div><div class="tbox" id="tourBox"></div></div>
-<div id="toastHost"></div>
-
+<header class="bar">
+  <strong class="brand" data-t="appTitle">TouchOne Training</strong>
+  <span class="who" id="who"></span>
+  <nav class="langs" id="langs" aria-label="Language"></nav>
+  <button type="button" class="barbtn" id="switchUser" hidden></button>
+</header>
+<main id="app"></main>
+<section id="practice" class="practice" hidden></section>
+<dialog id="dlg"></dialog>
+<div id="toast" class="toast" role="status"></div>
+<script src="text.js"></script>
 <script src="game.js"></script>
 </body>
 </html>
