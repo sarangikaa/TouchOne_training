@@ -10,7 +10,7 @@ const clone = (x) => JSON.parse(JSON.stringify(x));
 const ALLERGENS = ["Molluscs", "Eggs", "Lupin", "Soya", "Peanuts", "Gluten", "Mustard", "Nuts", "Fish", "Milk", "Crustaceans", "Sesame", "Sulphites", "Celery", "Shellfish", "Wheat"];
 const RELATED = { Shellfish: ["Crustaceans", "Molluscs"], Crustaceans: ["Shellfish"], Molluscs: ["Shellfish"], Wheat: ["Gluten"], Gluten: ["Wheat"] };
 const CATS = ["Hot Drinks", "Cold Drinks", "Pastries", "Old Breakfast", "New Breakfast", "Dessert", "Café Mains", "Grills", "Pre-Event Food", "Kids Food", "Salads", "Other", "Grab & Go", "Deli", "Pizza", "Fruit", "Extras"];
-const AREAS = ["Inside", "Garden"];
+const AREAS = ["Garden Room", "Terrace Main", "Terrace Side"];
 const DRINK_OPTS = [["Whole Milk", 0], ["Skinny Milk", 0], ["Soy Milk", 50], ["Oat Milk", 50], ["Coconut Milk", 50], ["Extra Shot Coffee", 60], ["Decaf", 0], ["Chocolate", 40], ["Own Cup", 0]];
 const BREADS = [["Brown", 0], ["Brown Baguette", 60], ["White", 0], ["White Baguette", 60], ["Wrap", 30]];
 const SW_EXTRAS = [["Butter", 0], ["Cheese", 60], ["Chilli Jam", 40], ["Cucumber", 30], ["Lettuce", 20], ["Mango Chutney", 40], ["No Butter", 0], ["No Sauce", 0], ["Rocket", 30], ["Tomato", 30]];
@@ -73,7 +73,7 @@ function toast(text, bad) {
   toastTimer = setTimeout(() => { $("toast").className = "toast" + (bad ? " bad" : ""); }, 3200);
 }
 
-const TABS = ["checklist", "basics", "breakfast", "lunch", "drinks", "extras", "allergies", "payments", "returns", "orders", "hold"];
+const TABS = ["checklist", "breakfast", "lunch", "drinks", "extras", "allergies", "payments", "returns", "orders", "hold"];
 
 const SCN = {};
 
@@ -115,55 +115,49 @@ const tk = (s) => s.tickets.find((t) => t.key === s.active);
 const has = (s, x) => tk(s).lines.some((l) => l.name === x);
 const sel = (s) => tk(s).lines.find((l) => l.key === s.selected);
 
-SCN.basics = {
-  guided: { say: [["sp_basics_g"], ["sp_basics_g2", (s) => s.flags.added.Americano]], allowed: ["Americano", "Latte"],
-    expect: [{ loc: "Inside", table: 2, allergens: [], lines: [L("Latte")], method: "Card" }],
-    steps: [ST.table("Inside", 2), ST.noAllergy(), ST.cat("Hot Drinks"), ST.item("Americano"), ST.add("Americano"), ST.remove("Americano"), ST.item("Latte"), ST.add("Latte"), ST.pay("Card"), ST.card(), ST.next(1)] },
-  solo: { say: [["sp_basics_s"]], expect: [{ loc: "Garden", table: 5, allergens: [], lines: [L("Flat White")], method: "Card" }] },
-};
 SCN.breakfast = {
   guided: { say: [["sp_breakfast_g"], ["sp_breakfast_g2", (s) => s.flags.added["Eggs Benedict"]]], allowed: ["Full Club Breakfast", "Eggs Benedict"],
-    expect: [{ loc: "Inside", table: 6, allergens: [], lines: [L("Full Club Breakfast", { sel: { eggs: ["Scrambled"] } })], method: "Card" }],
-    steps: [ST.table("Inside", 6), ST.noAllergy(), ST.cat("New Breakfast"), ST.item("Full Club Breakfast"), ST.pick("eggs", "Scrambled"), ST.add("Full Club Breakfast"), ST.item("Eggs Benedict"), ST.pick("base", "English muffin"), ST.add("Eggs Benedict"), ST.remove("Eggs Benedict"), ST.pay("Card"), ST.card(), ST.next(1)] },
-  solo: { say: [["sp_breakfast_s"]], expect: [{ loc: "Garden", table: 3, allergens: [], method: "Card", lines: [L("Breakfast Bap", { sel: { eggs: ["Fried"] } }), L("Croissant", { qty: 2 }), L("Toasted Sourdough", { sel: { eggs: ["Scrambled"], topping: ["Smashed avocado"] } })] }] },
+    expect: [{ loc: "Terrace Main", table: 6, allergens: [], lines: [L("Full Club Breakfast", { sel: { eggs: ["Scrambled"] } })], method: "Card" }],
+    steps: [ST.table("Terrace Main", 6), ST.noAllergy(), ST.cat("New Breakfast"), ST.item("Full Club Breakfast"), ST.pick("eggs", "Scrambled"), ST.add("Full Club Breakfast"), ST.item("Eggs Benedict"), ST.pick("base", "English muffin"), ST.add("Eggs Benedict"), ST.remove("Eggs Benedict"), ST.pay("Card"), ST.card(), ST.next(1)] },
+  solo: { say: [["sp_breakfast_s"]], expect: [{ loc: "Garden Room", table: 3, allergens: [], method: "Card", lines: [L("Breakfast Bap", { sel: { eggs: ["Fried"] } }), L("Croissant", { qty: 2 }), L("Toasted Sourdough", { sel: { eggs: ["Scrambled"], topping: ["Smashed avocado"] } })] }] },
 };
 SCN.lunch = {
   guided: { say: [["sp_lunch_g"], ["sp_lunch_g2", (s) => s.flags.added["Soup of the Day"]]], allowed: ["Pad Thai", "Club Sandwich", "Soup of the Day"],
-    expect: [{ loc: "Inside", table: 8, allergens: [], lines: [L("Pad Thai"), L("Club Sandwich")], method: "Card" }],
-    steps: [ST.table("Inside", 8), ST.noAllergy(), ST.cat("Café Mains"), ST.item("Pad Thai"), ST.item("Club Sandwich"), ST.item("Soup of the Day"), ST.remove("Soup of the Day"), ST.pay("Card"), ST.card(), ST.next(1)] },
-  solo: { say: [["sp_lunch_s"]], expect: [{ loc: "Garden", table: 10, allergens: [], method: "Card", lines: [L("Smash Burger", { qty: 2 }), L("Fish & Chips")] }] },
+    expect: [{ loc: "Terrace Main", table: 8, allergens: [], lines: [L("Pad Thai"), L("Club Sandwich")], method: "Card" }],
+    steps: [ST.table("Terrace Main", 8), ST.noAllergy(), ST.cat("Café Mains"), ST.item("Pad Thai"), ST.item("Club Sandwich"), ST.item("Soup of the Day"), ST.remove("Soup of the Day"), ST.pay("Card"), ST.card(), ST.next(1)] },
+  solo: { say: [["sp_lunch_s"]], expect: [{ loc: "Garden Room", table: 10, allergens: [], method: "Card", lines: [L("Smash Burger", { qty: 2 }), L("Fish & Chips")] }] },
 };
 SCN.drinks = {
   guided: { say: [["sp_drinks_g"]],
-    expect: [{ loc: "Inside", table: 4, allergens: [], method: "Card", lines: [L("Latte", { qty: 2, options: ["Oat Milk"] }), L("Coke Zero")] }],
-    steps: [ST.table("Inside", 4), ST.noAllergy(), ST.cat("Hot Drinks"), ST.qty(2), ST.item("Latte"), ST.opt("Oat Milk"), ST.add("Latte"), ST.cat("Cold Drinks"), ST.item("Coke Zero"), ST.add("Coke Zero"), ST.pay("Card"), ST.card(), ST.next(1)] },
-  solo: { say: [["sp_drinks_s"]], expect: [{ loc: "Garden", table: 1, allergens: [], method: "Card", lines: [L("Cappuccino", { options: ["Extra Shot Coffee"] }), L("Hot Chocolate", { qty: 2 }), L("Orange Juice")] }] },
+    expect: [{ loc: "Terrace Main", table: 4, allergens: [], method: "Card", lines: [L("Latte", { qty: 2, options: ["Oat Milk"] }), L("Coke Zero")] }],
+    steps: [ST.table("Terrace Main", 4), ST.noAllergy(), ST.cat("Hot Drinks"), ST.qty(2), ST.item("Latte"), ST.opt("Oat Milk"), ST.add("Latte"), ST.cat("Cold Drinks"), ST.item("Coke Zero"), ST.add("Coke Zero"), ST.pay("Card"), ST.card(), ST.next(1)] },
+  solo: { say: [["sp_drinks_s"]], expect: [{ loc: "Garden Room", table: 1, allergens: [], method: "Card", lines: [L("Cappuccino", { options: ["Extra Shot Coffee"] }), L("Hot Chocolate", { qty: 2 }), L("Orange Juice")] }] },
 };
 SCN.extras = {
   guided: { say: [["sp_extras_g"]],
-    expect: [{ loc: "Inside", table: 5, allergens: [], method: "Card", lines: [L("Ham and Cheese", { bread: "White", mods: ["No tomato", "Extra pickles"] }), L("Full Club Breakfast", { sel: { eggs: ["Fried"] }, mods: ["Extra bacon"] })] }],
-    steps: [ST.table("Inside", 5), ST.noAllergy(), ST.cat("Deli"), ST.item("Ham and Cheese"), ST.bread("White"), ST.showMods(), ST.mod("No tomato"), ST.mod("Extra pickles"), ST.add("Ham and Cheese"), ST.cat("New Breakfast"), ST.item("Full Club Breakfast"), ST.pick("eggs", "Fried"), ST.add("Full Club Breakfast"), ST.extra("Extra bacon", "Full Club Breakfast"), ST.pay("Card"), ST.card(), ST.next(1)] },
-  solo: { say: [["sp_extras_s"]], expect: [{ loc: "Garden", table: 7, allergens: [], method: "Card", lines: [L("Full Club Breakfast", { sel: { eggs: ["Poached"] }, mods: ["No black pudding", "Extra hash brown"] }), L("Tuna", { bread: "Brown", mods: ["No pickles"] })] }] },
+    expect: [{ loc: "Terrace Main", table: 5, allergens: [], method: "Card", lines: [L("Ham and Cheese", { bread: "White", mods: ["No tomato", "Extra pickles"] }), L("Full Club Breakfast", { sel: { eggs: ["Fried"] }, mods: ["Extra bacon"] })] }],
+    steps: [ST.table("Terrace Main", 5), ST.noAllergy(), ST.cat("Deli"), ST.item("Ham and Cheese"), ST.bread("White"), ST.showMods(), ST.mod("No tomato"), ST.mod("Extra pickles"), ST.add("Ham and Cheese"), ST.cat("New Breakfast"), ST.item("Full Club Breakfast"), ST.pick("eggs", "Fried"), ST.add("Full Club Breakfast"), ST.extra("Extra bacon", "Full Club Breakfast"), ST.pay("Card"), ST.card(), ST.next(1)] },
+  solo: { say: [["sp_extras_s"]], expect: [{ loc: "Garden Room", table: 7, allergens: [], method: "Card", lines: [L("Full Club Breakfast", { sel: { eggs: ["Poached"] }, mods: ["No black pudding", "Extra hash brown"] }), L("Tuna", { bread: "Brown", mods: ["No pickles"] })] }] },
 };
 SCN.allergies = {
   guided: { say: [["sp_allergies_g"], ["sp_allergies_g2", (s) => s.flags.warned]], allowed: ["Eggs Florentine"],
-    expect: [{ loc: "Inside", table: 9, allergens: ["Fish"], method: "Card", lines: [L("Eggs Florentine", { sel: { base: ["Toast"], eggs: ["Poached"] } })] }],
-    steps: [ST.table("Inside", 9), ST.allergy(["Fish"]), ST.cat("New Breakfast"), ST.item("Eggs Royale"), ST.closeWarn(), ST.item("Eggs Florentine"), ST.pick("base", "Toast"), ST.add("Eggs Florentine"), ST.pay("Card"), ST.card(), ST.next(1)] },
-  solo: { say: [["sp_allergies_s"]], allowed: ["Full Vegan Breakfast"], expect: [{ loc: "Garden", table: 2, allergens: ["Milk"], method: "Card", lines: [L("Full Vegan Breakfast")] }] },
+    expect: [{ loc: "Terrace Main", table: 9, allergens: ["Fish"], method: "Card", lines: [L("Eggs Florentine", { sel: { base: ["Toast"], eggs: ["Poached"] } })] }],
+    steps: [ST.table("Terrace Main", 9), ST.allergy(["Fish"]), ST.cat("New Breakfast"), ST.item("Eggs Royale"), ST.closeWarn(), ST.item("Eggs Florentine"), ST.pick("base", "Toast"), ST.add("Eggs Florentine"), ST.pay("Card"), ST.card(), ST.next(1)] },
+  solo: { say: [["sp_allergies_s"]], allowed: ["Full Vegan Breakfast"], expect: [{ loc: "Garden Room", table: 2, allergens: ["Milk"], method: "Card", lines: [L("Full Vegan Breakfast")] }] },
 };
 SCN.payments = {
   guided: { say: [["sp_payments_g"]], quiz: [604, 704, 396],
-    expect: [{ loc: "Inside", table: 3, allergens: [], method: "Cash", cash: 1000, discount: { type: "percent", value: 10 }, lines: [L("Americano"), L("Croissant")] }],
-    steps: [ST.table("Inside", 3), ST.noAllergy(), ST.cat("Hot Drinks"), ST.item("Americano"), ST.add("Americano"), ST.cat("New Breakfast"), ST.item("Croissant"), ST.discount(10), ST.pay("Cash"), ST.note(1000), ST.takeCash(), ST.next(1)] },
-  solo: { say: [["sp_payments_s"]], quiz: [905, 1005, 805], expect: [{ loc: "Garden", table: 4, allergens: [], method: "Cash", cash: 2000, lines: [L("Full Club Breakfast", { sel: { eggs: ["Poached"] } })] }] },
+    expect: [{ loc: "Terrace Main", table: 3, allergens: [], method: "Cash", cash: 1000, discount: { type: "percent", value: 10 }, lines: [L("Americano"), L("Croissant")] }],
+    steps: [ST.table("Terrace Main", 3), ST.noAllergy(), ST.cat("Hot Drinks"), ST.item("Americano"), ST.add("Americano"), ST.cat("New Breakfast"), ST.item("Croissant"), ST.discount(10), ST.pay("Cash"), ST.note(1000), ST.takeCash(), ST.next(1)] },
+  solo: { say: [["sp_payments_s"]], quiz: [905, 1005, 805], expect: [{ loc: "Garden Room", table: 4, allergens: [], method: "Cash", cash: 2000, lines: [L("Full Club Breakfast", { sel: { eggs: ["Poached"] } })] }] },
 };
 const PAID_ORDERS = () => [
-  { no: "#1012", loc: "Inside", table: 4, status: "Confirmed", method: "Card", lines: [{ name: "Full Club Breakfast", note: "Eggs: Scrambled", qty: 1, price: 1095, returned: 0 }, { name: "Croissant", qty: 2, price: 180, returned: 0 }] },
-  { no: "#1013", loc: "Garden", table: 2, status: "Delivered", method: "Cash", lines: [{ name: "Latte", qty: 1, price: 310, returned: 0 }, { name: "Eggs Benedict", note: "English muffin, Eggs: Poached", qty: 1, price: 800, returned: 0 }] },
+  { no: "#1012", loc: "Terrace Main", table: 4, status: "Confirmed", method: "Card", lines: [{ name: "Full Club Breakfast", note: "Eggs: Scrambled", qty: 1, price: 1095, returned: 0 }, { name: "Croissant", qty: 2, price: 180, returned: 0 }] },
+  { no: "#1013", loc: "Garden Room", table: 2, status: "Delivered", method: "Cash", lines: [{ name: "Latte", qty: 1, price: 310, returned: 0 }, { name: "Eggs Benedict", note: "English muffin, Eggs: Poached", qty: 1, price: 800, returned: 0 }] },
 ];
 const KITCHEN_ORDERS = () => [
-  { no: "#1020", loc: "Inside", table: 1, status: "Pending", method: "Card", lines: [{ name: "Americano", qty: 1, price: 260, returned: 0 }, { name: "Croissant", qty: 1, price: 180, returned: 0 }] },
-  { no: "#1021", loc: "Garden", table: 6, status: "Pending", method: "Cash", lines: [{ name: "Pad Thai", qty: 1, price: 1200, returned: 0 }] },
+  { no: "#1020", loc: "Terrace Main", table: 1, status: "Pending", method: "Card", lines: [{ name: "Americano", qty: 1, price: 260, returned: 0 }, { name: "Croissant", qty: 1, price: 180, returned: 0 }] },
+  { no: "#1021", loc: "Garden Room", table: 6, status: "Pending", method: "Cash", lines: [{ name: "Pad Thai", qty: 1, price: 1200, returned: 0 }] },
 ];
 SCN.returns = {
   guided: { say: [["sp_returns_g"]], orders: PAID_ORDERS, goal: (s) => s.flags.returned && !s.dlg, expectReturn: ["#1012", "Croissant", 1],
@@ -179,10 +173,10 @@ SCN.orders = {
 };
 SCN.hold = {
   guided: { say: [["sp_hold_g"], ["sp_hold_g2", (s) => s.tickets.length > 1], ["sp_hold_g3", (s) => s.paid >= 1]],
-    expect: [{ loc: "Garden", table: 7, allergens: [], method: "Card", lines: [L("Americano")] }, { loc: "Inside", table: 3, allergens: [], method: "Card", lines: [L("Latte"), L("Croissant")] }],
-    steps: [ST.table("Inside", 3), ST.noAllergy(), ST.cat("Hot Drinks"), ST.item("Latte"), ST.add("Latte"), ST.hold(), ST.table("Garden", 7), ST.noAllergy(), ST.item("Americano"), ST.add("Americano"), ST.pay("Card"), ST.card(), ST.next(1), ST.otab(1), ST.cat("New Breakfast"), ST.item("Croissant"), ST.pay("Card", 1), ST.card(), ST.next(2)] },
+    expect: [{ loc: "Garden Room", table: 7, allergens: [], method: "Card", lines: [L("Americano")] }, { loc: "Terrace Main", table: 3, allergens: [], method: "Card", lines: [L("Latte"), L("Croissant")] }],
+    steps: [ST.table("Terrace Main", 3), ST.noAllergy(), ST.cat("Hot Drinks"), ST.item("Latte"), ST.add("Latte"), ST.hold(), ST.table("Garden Room", 7), ST.noAllergy(), ST.item("Americano"), ST.add("Americano"), ST.pay("Card"), ST.card(), ST.next(1), ST.otab(1), ST.cat("New Breakfast"), ST.item("Croissant"), ST.pay("Card", 1), ST.card(), ST.next(2)] },
   solo: { say: [["sp_hold_s"], ["sp_hold_s2", (s) => s.tickets.length > 1], ["sp_hold_s3", (s) => s.paid >= 1]],
-    expect: [{ loc: "Inside", table: 4, allergens: [], method: "Card", lines: [L("Hot Chocolate")] }, { loc: "Garden", table: 1, allergens: [], method: "Card", lines: [L("Cappuccino"), L("Croissant")] }] },
+    expect: [{ loc: "Terrace Main", table: 4, allergens: [], method: "Card", lines: [L("Hot Chocolate")] }, { loc: "Garden Room", table: 1, allergens: [], method: "Card", lines: [L("Cappuccino"), L("Croissant")] }] },
 };
 
 function newTicket(no) { return { key: newKey(), no, opened: Date.now(), loc: null, table: null, asked: false, allergens: [], lines: [], discount: null }; }
